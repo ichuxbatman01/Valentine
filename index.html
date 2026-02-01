@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', system-ui, sans-serif; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+    .card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 26px 22px 30px;
+      width: min(92vw, 420px);
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+      position: relative;
+    }
+    h1 { margin: 12px 0 6px; color: #e11d48; }
+    .question { font-size: 1.1rem; margin-bottom: 16px; }.img-wrap img {
+  width: 220px;
+  max-width: 80%;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  transition: transform .2s ease;
+}
+.yes { background: #22c55e; color: #fff; }
+.no { background: #ef4444; color: #fff; }
+
+.celebrate {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.95);
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: pop .4s ease;
+}
+.hidden { display: none; }
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.kiss-img {
+  width: 240px;
+  max-width: 85%;
+  animation: kiss 1.2s ease-in-out infinite;
+}
+@keyframes kiss {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(12px); }
+  100% { transform: translateX(0); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: rise 3s linear infinite;
+  opacity: 0.7;
+}
+@keyframes rise {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(-300px); opacity: 1; }
+}
+
+  </style>
+</head>
+<body>  <div class="card"><!-- PROPOSAL IMAGE -->
+<div class="img-wrap" id="proposal">
+  <!-- rename this file to match your uploaded image -->
+  <img src="proposal.png" alt="cute proposal" />
+</div>
+
+<h1>Hey cutie 💖</h1>
+<div class="question">Will you be my Valentine?</div>
+
+<div class="buttons">
+  <button class="yes" id="yesBtn">Yes 💚</button>
+  <button class="no" id="noBtn">No ❤️</button>
+</div>
+
+<!-- CELEBRATION -->
+<div class="celebrate hidden" id="celebrate">
+  <!-- rename this file to match your kiss image -->
+  <img src="kiss.png" class="kiss-img" alt="kiss" />
+  <h1>Yayyyy!!! 💕</h1>
+  <p>You just made my day 💘</p>
+</div>
+
+  </div><script>
+  const noTexts = [
+    'No 😅',
+    'Still no 🙈',
+    'Are you sure? 🥺',
+    'Think again 💭',
+    'Don’t do this 💔',
+    'Pretty please 🥹',
+    'Okay okay… 😳'
+  ];
+
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const celebrate = document.getElementById('celebrate');
+
+  let noCount = 0;
+  let yesScale = 1;
+
+  noBtn.addEventListener('click', () => {
+    noCount++;
+    yesScale += 0.25;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    noBtn.textContent = noTexts[Math.min(noCount - 1, noTexts.length - 1)];
+    const x = Math.random() * 30 - 15;
+    const y = Math.random() * 30 - 15;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  yesBtn.addEventListener('click', () => {
+    celebrate.classList.remove('hidden');
+    spawnHearts();
+  });
+
+  function spawnHearts() {
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💗';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = 2 + Math.random() * 2 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+  }
+</script></body>
+</html>
